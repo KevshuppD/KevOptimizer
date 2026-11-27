@@ -23,7 +23,7 @@ Módulos previstos:
 - Teléfono: moto g35 5G (Android 15) conectado por **adb inalámbrico** (`adb devices`).
 - Compilar e instalar debug: `./gradlew :app:installDebug`
 - Solo compilar: `./gradlew :app:assembleDebug`
-- Release (R8, 1.8 MB) e instalarlo: `./gradlew :app:assembleRelease && adb install -r app/build/outputs/apk/release/app-release.apk`. Firma: `~/.android-keys/kevshupp-release.jks` si `local.properties` tiene `RELEASE_KEYSTORE_PASSWORD` (opcionales `RELEASE_KEY_ALIAS`, `RELEASE_KEY_PASSWORD`); si no, la clave debug. Cambiar de firma obliga a desinstalar una vez.
+- Release (R8, 1.8 MB) e instalarlo: `./gradlew :app:assembleRelease && adb install -r app/build/outputs/apk/release/app-release.apk`. Firma: llave propia `~/.android-keys/kevoptimizer-release.jks` (alias `kevoptimizer`; guardar copia: sin ella no se puede actualizar la app) si `local.properties` tiene `RELEASE_KEYSTORE_PASSWORD` (opcionales `RELEASE_KEY_ALIAS`, `RELEASE_KEY_PASSWORD`); si no, la clave debug. Cambiar de firma obliga a desinstalar una vez.
 - Publicar versión: subir `versionName`/`versionCode`, escribir `changelog/vX.Y.Z.md`, commit y push a `main`, `tools/release.sh` (se niega si la firma es la debug). Repo: `KevshuppD/KevOptimizer`.
 - R8: `proguard-rules.pro` conserva `rikka.shizuku.Shizuku` porque `ShizukuHelper` llama a `newProcess` por reflexión.
 - No hay `gradlew.bat` a propósito (solo Linux).

@@ -17,20 +17,20 @@ android {
         versionName = "0.3.0"
     }
 
-    // Release: llave privada ~/.android-keys/kevshupp-release.jks (común a los proyectos Kev) si hay contraseña en
+    // Release: llave privada propia ~/.android-keys/kevoptimizer-release.jks si hay contraseña en
     // local.properties o en el entorno; si no, la clave debug (solo sirve para probar en el equipo propio)
     val localProps = Properties().apply {
         val f = rootProject.file("local.properties")
         if (f.exists()) f.inputStream().use { load(it) }
     }
     fun secret(name: String): String? = System.getenv(name) ?: localProps.getProperty(name)
-    val releaseKeystore = file("${System.getProperty("user.home")}/.android-keys/kevshupp-release.jks")
+    val releaseKeystore = file("${System.getProperty("user.home")}/.android-keys/kevoptimizer-release.jks")
     val releasePassword = secret("RELEASE_KEYSTORE_PASSWORD")
     val hasReleaseKey = releaseKeystore.exists() && !releasePassword.isNullOrBlank()
     if (hasReleaseKey) signingConfigs.create("release") {
         storeFile = releaseKeystore
         storePassword = releasePassword
-        keyAlias = secret("RELEASE_KEY_ALIAS") ?: "kevshupp"
+        keyAlias = secret("RELEASE_KEY_ALIAS") ?: "kevoptimizer"
         keyPassword = secret("RELEASE_KEY_PASSWORD") ?: releasePassword
     }
 
