@@ -24,7 +24,7 @@ Módulos previstos:
 - Compilar e instalar debug: `./gradlew :app:installDebug`
 - Solo compilar: `./gradlew :app:assembleDebug`
 - Release (R8, 1.8 MB) e instalarlo: `./gradlew :app:assembleRelease && adb install -r app/build/outputs/apk/release/app-release.apk`. Firma: `~/.android-keys/kevshupp-release.jks` (alias `kevshupp`, la misma de KevMusicPlayer y común a los proyectos Kev; guardar copia: sin ella no se puede actualizar la app) si `local.properties` tiene `RELEASE_KEYSTORE_PASSWORD` (opcionales `RELEASE_KEY_ALIAS`, `RELEASE_KEY_PASSWORD`); si no, la clave debug. Cambiar de firma obliga a desinstalar una vez.
-- Publicar versión: subir `versionName`/`versionCode`, escribir `changelog/vX.Y.Z.md`, commit y push a `main`, `tools/release.sh` (se niega si la firma es la debug). Repo: `KevshuppD/KevOptimizer`.
+- Publicar versión: subir `versionName`/`versionCode`, escribir `changelog/vX.Y.Z.md`, commit y push a `main`, `tools/release.sh` (crea y sube el tag `vX.Y.Z`). `.github/workflows/release.yml` compila, firma, comprueba que no sea la clave debug y publica; lanzado a mano (`gh workflow run release.yml`) solo compila y deja el APK como artefacto. Secretos del repo: `RELEASE_KEYSTORE_BASE64`, `RELEASE_KEYSTORE_PASSWORD`, `RELEASE_KEY_ALIAS`, `RELEASE_KEY_PASSWORD`. Repo: `KevshuppD/KevOptimizer`.
 - R8: `proguard-rules.pro` conserva `rikka.shizuku.Shizuku` porque `ShizukuHelper` llama a `newProcess` por reflexión.
 - No hay `gradlew.bat` a propósito (solo Linux).
 - Proyectos van en `~/Escritorio/Proyectos`. La carpeta `optimizador` es un proyecto Rust ajeno: no tocarla.
